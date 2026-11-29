@@ -1,5 +1,26 @@
 # Changelog
 
+## 2026-11-29
+
+Run: https://github.com/forklaunch/base-images/actions/runs/46287126435
+
+Published:
+
+- `node:24` `public.ecr.aws/e6h0t2z8/node@sha256:84803694318bc4982cd0b43705916ef216ac67cac740d2bb2e5e286b72a758b1` (tags: 24 24.22 24.22.3 24-20261129)
+- `node:24-dev` `public.ecr.aws/e6h0t2z8/node@sha256:7d6aad5c4a5597f61dce0f664774f97ad71aace458f7fbebeaff0826763e0d50` (tags: 24-dev 24.22-dev 24.22.3-dev 24-dev-20261129)
+- `node:26` `public.ecr.aws/e6h0t2z8/node@sha256:5ffaf285d808ac20f367806c1faae561af729250e45392fa99a57dee75023333` (tags: 26 26.13 26.13.1 26-20261129)
+- `node:26-dev` `public.ecr.aws/e6h0t2z8/node@sha256:cd360306434c7f62ac113de9e8afa0d942791ce502c40f917d87d6ce85f252f1` (tags: 26-dev 26.13-dev 26.13.1-dev 26-dev-20261129)
+- `bun:runtime` `public.ecr.aws/e6h0t2z8/bun@sha256:655deec826fc6e6765e2fd281e70b16bd56606aee8444dec3e03b60d012704d3` (tags: latest 1 1.4 1.4.5 1-20261129)
+- `bun:dev` `public.ecr.aws/e6h0t2z8/bun@sha256:9fb53e3b533b4bdee88729b097d291bc3834b83320c3f53805f75470a88675c4` (tags: dev 1-dev 1.4-dev 1.4.5-dev 1-dev-20261129)
+- `rust:runtime` `public.ecr.aws/e6h0t2z8/rust@sha256:5ef52b36929a6f59ada77ebacdd1d255727ef6fc84cbfec996d7a99394236f78` (tags: latest 20261129)
+- `rust:dev` `public.ecr.aws/e6h0t2z8/rust@sha256:e7b1564cf6ad3fb9cb4efb7f839de9fa1a34240c24bd72b1fc75a3ea45bd7b03` (tags: dev 1.100-dev 1.100.1-dev dev-20261129)
+- `platform-toolchain:latest` `public.ecr.aws/e6h0t2z8/platform-toolchain@sha256:3875ed5c6dc6444f98d5e303c91441cd3c32cbfbb3b5b2412b76d9629dfdab09` (tags: latest 20261129)
+
+Pin changes:
+
+- tools: melange sha256:6400f2352d52a283193783dbbceef1a7287bc11d2eba80423026e0bec64c2005 -> sha256:5bfe28fbe3770bdf4c9a953f670f6afa08fbb07f1597a70c255b765e97a60299
+- tools: grype sha256:0fec6cec3e6cb8181db002d91394325f83d8872da8a27889a62e8e8b6b17f70f -> sha256:37d659dfa05054510add09c4b2e361a8d466d0e96f174ff9b7de1eb6d2c0c764
+
 ## 2026-11-28
 
 Run: https://github.com/forklaunch/base-images/actions/runs/46168157270
