@@ -1,5 +1,30 @@
 # Changelog
 
+## 2026-11-30
+
+Run: https://github.com/forklaunch/base-images/actions/runs/46517748229
+
+Published:
+
+- `node:24` `public.ecr.aws/e6h0t2z8/node@sha256:8330ae5d5889576d08c08e5e251360402dd6aa40b605ee99b0b8ca246546f236` (tags: 24 24.22 24.22.3 24-20261130)
+- `node:24-dev` `public.ecr.aws/e6h0t2z8/node@sha256:dbb145ad24a5e865d841b37e0a330202d7a156ea99d2ab4670f5058d2060c49a` (tags: 24-dev 24.22-dev 24.22.3-dev 24-dev-20261130)
+- `node:26` `public.ecr.aws/e6h0t2z8/node@sha256:a9cdfe5a6e71353f31e9e7351f6334120e9cd5d641a5d095d953cc18525e6365` (tags: 26 26.13 26.13.1 26-20261130)
+- `node:26-dev` `public.ecr.aws/e6h0t2z8/node@sha256:c985ee047eb35017957633fcefe0de98f6949c547c3f0fd325552d270f3febff` (tags: 26-dev 26.13-dev 26.13.1-dev 26-dev-20261130)
+- `bun:runtime` `public.ecr.aws/e6h0t2z8/bun@sha256:1bd124c81e1648f70871e22e6ff61d55f4481ffdc78fdca5064418526d63580d` (tags: latest 1 1.4 1.4.5 1-20261130)
+- `bun:dev` `public.ecr.aws/e6h0t2z8/bun@sha256:0770808726a9266172a30ec112c57c6a22132f946f36198c05d8e649c8593116` (tags: dev 1-dev 1.4-dev 1.4.5-dev 1-dev-20261130)
+- `rust:runtime` `public.ecr.aws/e6h0t2z8/rust@sha256:14b5f3830e73b94a4fd12bb6afeb594dbd37fff3ca837d49094815fd3e16a190` (tags: latest 20261130)
+- `rust:dev` `public.ecr.aws/e6h0t2z8/rust@sha256:979354ae5f556bffe919f97aa1a4fb4680fc18e49957aa952b3ba7ff9eb56f5d` (tags: dev 1.100-dev 1.100.1-dev dev-20261130)
+- `platform-toolchain:latest` `public.ecr.aws/e6h0t2z8/platform-toolchain@sha256:3d20ecf0f0b008420105ff52a78c9f73eea51f0a54f3ccd0cb31711923d52fef` (tags: latest 20261130)
+
+Pin changes:
+
+- platform-toolchain: aws-cli-2 2.42.5-r0 -> aws-cli-2 2.42.7-r0
+- platform-toolchain: rust-analyzer 20261123-r1 -> rust-analyzer 20261130-r0
+- platform-toolchain: dbus-libs 1.16.4-r0 -> dbus-libs 1.16.4-r1
+- tools: melange sha256:6400f2352d52a283193783dbbceef1a7287bc11d2eba80423026e0bec64c2005 -> sha256:5bfe28fbe3770bdf4c9a953f670f6afa08fbb07f1597a70c255b765e97a60299
+- tools: apko sha256:627d5cb31ef831748e2ae3528a0d7760276f823a6efc4f31b3a4cb87223fee73 -> sha256:62e7590c86ec50a80a279d1ffe8d8c46024bfdbb468006f96c0c9d65d12b99eb
+- tools: grype sha256:0fec6cec3e6cb8181db002d91394325f83d8872da8a27889a62e8e8b6b17f70f -> sha256:37d659dfa05054510add09c4b2e361a8d466d0e96f174ff9b7de1eb6d2c0c764
+
 ## 2026-11-28
 
 Run: https://github.com/forklaunch/base-images/actions/runs/46168157270
