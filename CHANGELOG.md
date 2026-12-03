@@ -1,5 +1,47 @@
 # Changelog
 
+## 2026-12-03
+
+Run: https://github.com/forklaunch/base-images/actions/runs/47085748692
+
+Published:
+
+- `node:24` `public.ecr.aws/e6h0t2z8/node@sha256:6678d963e814d0bbe72668d82837be5a2607ea7482ec6ac856c869fa10f0055d` (tags: 24 24.23 24.23.0 24-20261203)
+- `node:24-dev` `public.ecr.aws/e6h0t2z8/node@sha256:d68a4b485e6ff350af9217a3be8cf799c212acb8dd4433c398834821f178a2c8` (tags: 24-dev 24.23-dev 24.23.0-dev 24-dev-20261203)
+- `node:26` `public.ecr.aws/e6h0t2z8/node@sha256:5da3377f7de88dab695fc5cb1fcd2dd893369c50c2ed08ef4be7331eb917933f` (tags: 26 26.14 26.14.0 26-20261203)
+- `node:26-dev` `public.ecr.aws/e6h0t2z8/node@sha256:726f3476e2b8fa1c24b7749674736e57da5595cf11e7eb8a3bb1b04cd977a9bc` (tags: 26-dev 26.14-dev 26.14.0-dev 26-dev-20261203)
+- `bun:runtime` `public.ecr.aws/e6h0t2z8/bun@sha256:d828536d57aabc7e01c536e720597ee8d4483bab8171f084490e7edbf65fbc35` (tags: latest 1 1.4 1.4.5 1-20261203)
+- `bun:dev` `public.ecr.aws/e6h0t2z8/bun@sha256:b14353ba1aa72d07ba290d4e9b7f3b766f90614e76a0d7109167516c3942591d` (tags: dev 1-dev 1.4-dev 1.4.5-dev 1-dev-20261203)
+- `rust:runtime` `public.ecr.aws/e6h0t2z8/rust@sha256:2799a77d810dc368bacef9cec6894e0a1370d97b93b49c1162add14b871e3733` (tags: latest 20261203)
+- `rust:dev` `public.ecr.aws/e6h0t2z8/rust@sha256:5ba6fa0366b35b78866b41855f1ee635184f6007e86d683f36dad0b8a4f42204` (tags: dev 1.100-dev 1.100.1-dev dev-20261203)
+- `platform-toolchain:latest` `public.ecr.aws/e6h0t2z8/platform-toolchain@sha256:c3ce9e64899eac7add6861d6f5947a497ff2a980c8beb0cc60e18cbbacb2c830` (tags: latest 20261203)
+
+Pin changes:
+
+- nodejs-24: 24.22.3 -> 24.23.0
+- nodejs-26: 26.13.1 -> 26.14.0
+- bun: curl 8.23.0-r4 -> curl 8.23.0-r5
+- bun: python-3.13 3.13.18_git20261122-r0 -> python-3.13 3.13.18_git20261130-r0
+- node: curl 8.23.0-r4 -> curl 8.23.0-r5
+- node: python-3.13 3.13.18_git20261122-r0 -> python-3.13 3.13.18_git20261130-r0
+- platform-toolchain: curl 8.23.0-r4 -> curl 8.23.0-r5
+- platform-toolchain: aws-cli-2 2.42.5-r0 -> aws-cli-2 2.43.2-r0
+- platform-toolchain: rust-analyzer 20261123-r1 -> rust-analyzer 20261130-r0
+- platform-toolchain: openssl-4.0-dev 4.0.3-r8 -> openssl-4.0-dev 4.0.4-r0
+- platform-toolchain: curl-dev 8.23.0-r4 -> curl-dev 8.23.0-r5
+- platform-toolchain: ttf-dejavu 2.37-r10 -> ttf-dejavu 2.37-r11
+- platform-toolchain: dbus-libs 1.16.4-r0 -> dbus-libs 1.16.4-r2
+- platform-toolchain: mesa-gbm 26.3.1-r0 -> mesa-gbm 26.3.1-r1
+- platform-toolchain: libudev 262.2-r2 -> libudev 262.2-r3
+- platform-toolchain: codex 0.172.0-r0 -> codex 0.173.0-r1
+- platform-toolchain: cups-libs 2.4.20-r1 -> cups-libs 2.4.20-r2
+- rust: curl 8.23.0-r4 -> curl 8.23.0-r5
+- pulumi: 3.278.0 -> 3.279.0
+- pnpm: 12.23.0 -> 12.25.1
+- tools: melange sha256:6400f2352d52a283193783dbbceef1a7287bc11d2eba80423026e0bec64c2005 -> sha256:8f7b2721f3e35fe3ad2afdfaca4a9a8c7eb51f8689b893d36c7bc97706179ca7
+- tools: apko sha256:627d5cb31ef831748e2ae3528a0d7760276f823a6efc4f31b3a4cb87223fee73 -> sha256:c613b878b9ea468cdf94bcc311b7bad5786b9ce633b903e16a04e50a77a346db
+- tools: grype sha256:0fec6cec3e6cb8181db002d91394325f83d8872da8a27889a62e8e8b6b17f70f -> sha256:37d659dfa05054510add09c4b2e361a8d466d0e96f174ff9b7de1eb6d2c0c764
+
 ## 2026-11-28
 
 Run: https://github.com/forklaunch/base-images/actions/runs/46168157270
