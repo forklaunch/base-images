@@ -6,7 +6,8 @@
 # is not in the repository yet, so a Node build happens once per release.
 #
 # Usage: scripts/build-packages.sh <arch> [package...]
-#   package       nodejs-24, nodejs-26, node-docker-entrypoint, pnpm, pulumi, bun (default: all)
+#   package       nodejs-24, nodejs-26, node-docker-entrypoint, pnpm, pulumi, bun,
+#                 openssl-fips-provider (default: all)
 #   SIGNING_KEY   path to the melange private key (required)
 #   FORCE=1       rebuild even if the package is already published
 #   LOCAL_INDEX=1 also write a signed APKINDEX of everything in $WORK/packages/<arch>
@@ -33,7 +34,7 @@ published() { curl -fsSI --retry 2 "$APK_REPO_URL/$arch/$1" >/dev/null 2>&1; }
 
 all=()
 for m in $NODE_MAJORS; do all+=("nodejs-$m"); done
-all+=(node-docker-entrypoint pnpm pulumi)
+all+=(node-docker-entrypoint pnpm pulumi openssl-fips-provider)
 [ "$BUN_SOURCE" = forklaunch ] && all+=(bun)
 targets=("$@"); [ ${#targets[@]} -gt 0 ] || targets=("${all[@]}")
 
@@ -48,6 +49,8 @@ for name in "${targets[@]}"; do
       template=node-docker-entrypoint.yaml.in; vars=("$ROOT/pins/packages.env") ;;
     pnpm) version="$PNPM_VERSION"; epoch="$PNPM_EPOCH"; template=pnpm.yaml.in; vars=("$ROOT/pins/packages.env") ;;
     pulumi) version="$PULUMI_VERSION"; epoch="$PULUMI_EPOCH"; template=pulumi.yaml.in; vars=("$ROOT/pins/packages.env") ;;
+    openssl-fips-provider) version="$OPENSSL_FIPS_VERSION"; epoch="$OPENSSL_FIPS_EPOCH"
+      template=openssl-fips-provider.yaml.in; vars=("$ROOT/pins/packages.env") ;;
     bun)
       [ "$BUN_SOURCE" = forklaunch ] || { log "bun comes from Wolfi (BUN_SOURCE=wolfi); skipping"; continue; }
       version="$BUN_VERSION"; epoch="$BUN_EPOCH"; template=bun.yaml.in; vars=("$ROOT/pins/packages.env") ;;
@@ -62,6 +65,10 @@ for name in "${targets[@]}"; do
     # Re-check the signed checksum list right before building.
     sha="$("$ROOT/scripts/verify-node.sh" "$version")"
     [ "$sha" = "${!s}" ] || die "$name: signed SHASUMS256.txt says $sha, pins say ${!s}"
+  fi
+  if [ "$name" = openssl-fips-provider ]; then
+    # Release signature and pinned sha256, right before building.
+    "$ROOT/scripts/verify-openssl-fips.sh" >/dev/null
   fi
   "$ROOT/scripts/render.sh" "$ROOT/packages/$template" "$gen/$name.yaml" "${vars[@]}"
   log "$arch: building $file"

@@ -130,6 +130,7 @@ own_pins() {
   echo "node-docker-entrypoint=$NODE_ENTRYPOINT_VERSION-r$NODE_ENTRYPOINT_EPOCH"
   echo "pnpm=$PNPM_VERSION-r$PNPM_EPOCH"
   echo "pulumi=$PULUMI_VERSION-r$PULUMI_EPOCH"
+  echo "openssl-fips-provider=$OPENSSL_FIPS_VERSION-r$OPENSSL_FIPS_EPOCH"
   if [ "$BUN_SOURCE" = forklaunch ]; then echo "bun=$BUN_VERSION-r$BUN_EPOCH"; fi
 }
 
@@ -180,9 +181,14 @@ bun_package() { if [ "$BUN_SOURCE" = forklaunch ]; then echo bun@forklaunch; els
 variants() {
   case "$1" in
     node)
-      for m in $NODE_MAJORS; do echo "$m runtime.apko.yaml.in"; echo "$m-dev dev.apko.yaml.in"; done ;;
-    bun|rust)
+      for m in $NODE_MAJORS; do
+        echo "$m runtime.apko.yaml.in"; echo "$m-dev dev.apko.yaml.in"
+        echo "$m-fips runtime-fips.apko.yaml.in"; echo "$m-fips-dev dev-fips.apko.yaml.in"
+      done ;;
+    bun)
       echo "runtime runtime.apko.yaml.in"; echo "dev dev.apko.yaml.in" ;;
+    rust)
+      echo "runtime runtime.apko.yaml.in"; echo "dev dev.apko.yaml.in"; echo "fips-dev dev-fips.apko.yaml.in" ;;
     platform-toolchain)
       echo "latest image.apko.yaml.in" ;;
     *) die "unknown image $1" ;;
@@ -214,9 +220,10 @@ variant_tags() {
   local image="$1" variant="$2" date="$3" ver minor suffix=""
   case "$image" in
     node)
+      # Variants: <major>, <major>-dev, <major>-fips, <major>-fips-dev.
       local major="${variant%%-*}" v="NODE_${variant%%-*}_VERSION"
       ver="${!v}"; minor="${ver%.*}"
-      [ "$variant" != "$major" ] && suffix="-dev"
+      [ "$variant" != "$major" ] && suffix="-${variant#*-}"
       echo "$major$suffix $minor$suffix $ver$suffix $major$suffix-$date" ;;
     bun)
       ver="$(bun_version)"; minor="${ver%.*}"
@@ -224,8 +231,11 @@ variant_tags() {
       else echo "latest 1 $minor $ver 1-$date"; fi ;;
     rust)
       ver="$(rust_version)"; minor="${ver%.*}"
-      if [ "$variant" = dev ]; then echo "dev $minor-dev $ver-dev dev-$date"
-      else echo "latest $date"; fi ;;
+      case "$variant" in
+        dev) echo "dev $minor-dev $ver-dev dev-$date" ;;
+        fips-dev) echo "fips-dev $minor-fips-dev $ver-fips-dev fips-dev-$date" ;;
+        *) echo "latest $date" ;;
+      esac ;;
     platform-toolchain)
       echo "latest $date" ;;
   esac

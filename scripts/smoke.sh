@@ -98,6 +98,37 @@ test_rust() { # runtime-ref dev-ref
   expect "dev default user" "root" "$(run --entrypoint /bin/sh "$dev" -c 'id -un')"
 }
 
+test_fips() { # ref: the FIPS checks a node:*-fips image must pass on top of test_node
+  local ref="$1"
+  local probe='const c=require("node:crypto");const r=[c.getFips()];
+    for (const [n,f] of [["md5",()=>c.createHash("md5")],["chacha20",()=>c.createCipheriv("chacha20-poly1305",c.randomBytes(32),c.randomBytes(12),{authTagLength:16})],["ed25519",()=>c.generateKeyPairSync("ed25519")],["setFips",()=>c.setFips(false)]])
+      { try { f(); r.push(n+"=allowed"); } catch { r.push(n+"=refused"); } }
+    c.createHash("sha256"); c.createCipheriv("aes-256-gcm",c.randomBytes(32),c.randomBytes(12)); c.generateKeyPairSync("ec",{namedCurve:"P-256"});
+    console.log(r.join(" "))'
+  local want="1 md5=refused chacha20=refused ed25519=refused setFips=refused"
+  expect "FIPS mode (image env)" "$want" "$(run "$ref" node -e "$probe")"
+  # An app that sets its own NODE_OPTIONS drops --force-fips: FIPS mode is
+  # still on at start (the configuration alone), but setFips(false) is then
+  # allowed and the module serves its non-approved algorithms (Ed25519). That
+  # is why --force-fips must be appended, never replaced; README says so.
+  expect "FIPS at start without --force-fips" "1 md5=refused chacha20=refused ed25519=refused setFips=allowed" \
+    "$(run -e NODE_OPTIONS=--max-old-space-size=256 "$ref" node -e "$probe")"
+  expect "provider files" "ok" "$(run --entrypoint /bin/sh "$ref" -c 'test -f /usr/lib/ossl-modules/fips.so && test -f /etc/ssl/fipsmodule.cnf && test -f /etc/ssl/openssl-fips.cnf && echo ok')"
+  expect "TLS 1.3 under FIPS" "TLSv1.3" "$(run "$ref" node -e 'require("node:https").get("https://sts.us-east-1.amazonaws.com/",r=>{console.log(r.socket.getProtocol());r.resume()}).on("error",e=>{console.log(String(e));process.exit(1)})')"
+  check "curl under the FIPS configuration" run --entrypoint /bin/sh "$ref" -c 'curl -fsS -o /dev/null https://nodejs.org/dist/index.json'
+}
+
+test_rust_fips() { # dev-ref: build a crate with aws-lc-rs `fips` and enter FIPS mode
+  local dev="$1"
+  rm -rf "$scratch/rust-fips"; mkdir -p "$scratch/rust-fips"
+  expect "aws-lc-rs fips build" "fips ok" "$(run -v "$scratch/rust-fips:/src" -w /src "$dev" /bin/sh -c '
+      cargo new --quiet fipscheck && cd fipscheck &&
+      printf "aws-lc-rs = { version = \"1\", features = [\"fips\"] }\n" >> Cargo.toml &&
+      printf "fn main() { aws_lc_rs::try_fips_mode().expect(\"fips mode\"); println!(\"fips ok\"); }\n" > src/main.rs &&
+      cargo run --quiet --release 2>/tmp/build.log || { tail -40 /tmp/build.log >&2; exit 1; }')"
+  run -v "$scratch/rust-fips:/src" --entrypoint /bin/rm "$dev" -rf /src/fipscheck || true
+}
+
 test_toolchain() { # ref
   local ref="$1" v="NODE_${PLATFORM_NODE_MAJOR}_VERSION"
   check "every tool answers --version" run "$ref" bash -euo pipefail -c '
@@ -127,6 +158,8 @@ test_toolchain() { # ref
     "$shell" --headless --no-sandbox --disable-gpu --dump-dom "data:text/html,<p>ok</p>" 2>/dev/null | grep -q "<p>ok</p>" && echo ok')"
 }
 
+fips_node() { test_node "$@"; test_fips "$1"; }
+
 status=0
 record() { printf '%s\t%s\t%s\t%s\n' "$1" "$2" "$arch" "$3" >> "$results"; [ "$3" = pass ] || status=1; }
 # Run one test function and record pass/fail from FAILED.
@@ -137,6 +170,8 @@ while IFS=$'\t' read -r image variant ref; do
   [ -n "$image" ] || continue
   log "== $image:$variant ($platform) $ref"
   case "$image:$variant" in
+    node:*-fips-dev) t "$image" "$variant" fips_node "$ref" "${variant%%-*}" 1 ;;
+    node:*-fips) t "$image" "$variant" fips_node "$ref" "${variant%%-*}" 0 ;;
     node:*-dev) t "$image" "$variant" test_node "$ref" "${variant%%-*}" 1 ;;
     node:*)     t "$image" "$variant" test_node "$ref" "$variant" 0 ;;
     bun:dev)    t "$image" "$variant" test_bun "$ref" 1 ;;
@@ -147,6 +182,7 @@ while IFS=$'\t' read -r image variant ref; do
       t rust runtime test_rust "$ref" "$dev_ref"
       record rust dev "$(awk -F'\t' '$1=="rust" && $2=="runtime" {print $4}' "$results" | tail -1)" ;;
     rust:dev) ;; # tested together with rust:runtime
+    rust:fips-dev) t "$image" "$variant" test_rust_fips "$ref" ;;
     platform-toolchain:*) t "$image" "$variant" test_toolchain "$ref" ;;
   esac
 done < "$list"

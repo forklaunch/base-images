@@ -1,5 +1,15 @@
 # Changelog
 
+## FIPS images (added, not yet published)
+
+- New package `openssl-fips-provider` 3.1.2: the OpenSSL FIPS provider from the
+  FIPS 140-3 validated source (CMVP #4985), built per its security policy,
+  release signature and sha256 checked.
+- New variants: `node:24-fips`, `node:24-fips-dev`, `node:26-fips`,
+  `node:26-fips-dev` (OpenSSL limited to the FIPS and base providers,
+  `NODE_OPTIONS=--force-fips`) and `rust:fips-dev` (adds Go for
+  `aws-lc-fips-sys`). First published by the nightly run after merge.
+
 ## 2026-11-28
 
 Run: https://github.com/forklaunch/base-images/actions/runs/46168157270
