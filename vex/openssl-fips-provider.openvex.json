@@ -1,0 +1,316 @@
+{
+  "@context": "https://openvex.dev/ns/v0.2.0",
+  "@id": "https://github.com/forklaunch/base-images/vex/openssl-fips-provider.openvex.json",
+  "author": "ForkLaunch base-images",
+  "timestamp": "2026-12-04T00:00:00Z",
+  "version": 1,
+  "tooling": "Reviewed by hand against https://openssl-library.org/news/vulnerabilities/ (every advisory naming 3.1.x).",
+  "statements": [
+    {
+      "vulnerability": {
+        "name": "CVE-2026-42770",
+        "description": "FFC-DH peer validation uses attacker-supplied q (X9.42 DHX peers only)."
+      },
+      "products": [
+        {
+          "@id": "pkg:apk/wolfi/openssl-fips-provider@3.1.2-r0",
+          "subcomponents": [
+            {
+              "@id": "pkg:generic/openssl/fips.so@3.1.2"
+            }
+          ]
+        }
+      ],
+      "status": "affected",
+      "action_statement": "Affects only X9.42 (DHX) key derivation with an untrusted peer key. TLS in these images uses ECDHE/ffdhe named groups, not DHX. Do not derive DHX secrets with untrusted peer keys. Cannot be patched inside the validated 3.1.2 module; revisit when a newer FIPS provider (3.5.x) is validated."
+    },
+    {
+      "vulnerability": {
+        "name": "CVE-2024-13176",
+        "description": "Timing side channel in ECDSA signing, practical only for NIST P-521."
+      },
+      "products": [
+        {
+          "@id": "pkg:apk/wolfi/openssl-fips-provider@3.1.2-r0",
+          "subcomponents": [
+            {
+              "@id": "pkg:generic/openssl/fips.so@3.1.2"
+            }
+          ]
+        }
+      ],
+      "status": "affected",
+      "action_statement": "Sign with P-256 or P-384 (ES256/ES384), not P-521. Cannot be patched inside the validated 3.1.2 module."
+    },
+    {
+      "vulnerability": {
+        "name": "CVE-2024-4603",
+        "description": "Excessive time checking very long DSA keys or parameters (EVP_PKEY_param_check / EVP_PKEY_public_check)."
+      },
+      "products": [
+        {
+          "@id": "pkg:apk/wolfi/openssl-fips-provider@3.1.2-r0",
+          "subcomponents": [
+            {
+              "@id": "pkg:generic/openssl/fips.so@3.1.2"
+            }
+          ]
+        }
+      ],
+      "status": "affected",
+      "action_statement": "Denial of service only for applications that explicitly check untrusted DSA keys/parameters; do not accept DSA keys from untrusted sources. Cannot be patched inside the validated 3.1.2 module."
+    },
+    {
+      "vulnerability": {
+        "name": "CVE-2023-6237",
+        "description": "Excessive time checking invalid RSA public keys (EVP_PKEY_public_check)."
+      },
+      "products": [
+        {
+          "@id": "pkg:apk/wolfi/openssl-fips-provider@3.1.2-r0",
+          "subcomponents": [
+            {
+              "@id": "pkg:generic/openssl/fips.so@3.1.2"
+            }
+          ]
+        }
+      ],
+      "status": "affected",
+      "action_statement": "Denial of service only for applications that explicitly run EVP_PKEY_public_check on untrusted RSA keys; bound key sizes from untrusted sources. Cannot be patched inside the validated 3.1.2 module."
+    },
+    {
+      "vulnerability": {
+        "name": "CVE-2025-9232"
+      },
+      "products": [
+        {
+          "@id": "pkg:apk/wolfi/openssl-fips-provider@3.1.2-r0",
+          "subcomponents": [
+            {
+              "@id": "pkg:generic/openssl/fips.so@3.1.2"
+            }
+          ]
+        }
+      ],
+      "status": "not_affected",
+      "justification": "vulnerable_code_not_present",
+      "impact_statement": "OpenSSL's advisory states the 3.1 FIPS provider is not affected (the issue lies outside the FIPS module boundary). This package ships only fips.so."
+    },
+    {
+      "vulnerability": {
+        "name": "CVE-2024-9143"
+      },
+      "products": [
+        {
+          "@id": "pkg:apk/wolfi/openssl-fips-provider@3.1.2-r0",
+          "subcomponents": [
+            {
+              "@id": "pkg:generic/openssl/fips.so@3.1.2"
+            }
+          ]
+        }
+      ],
+      "status": "not_affected",
+      "justification": "vulnerable_code_not_present",
+      "impact_statement": "OpenSSL's advisory states the 3.1 FIPS provider is not affected (the issue lies outside the FIPS module boundary). This package ships only fips.so."
+    },
+    {
+      "vulnerability": {
+        "name": "CVE-2024-6119"
+      },
+      "products": [
+        {
+          "@id": "pkg:apk/wolfi/openssl-fips-provider@3.1.2-r0",
+          "subcomponents": [
+            {
+              "@id": "pkg:generic/openssl/fips.so@3.1.2"
+            }
+          ]
+        }
+      ],
+      "status": "not_affected",
+      "justification": "vulnerable_code_not_present",
+      "impact_statement": "OpenSSL's advisory states the 3.1 FIPS provider is not affected (the issue lies outside the FIPS module boundary). This package ships only fips.so."
+    },
+    {
+      "vulnerability": {
+        "name": "CVE-2024-5535"
+      },
+      "products": [
+        {
+          "@id": "pkg:apk/wolfi/openssl-fips-provider@3.1.2-r0",
+          "subcomponents": [
+            {
+              "@id": "pkg:generic/openssl/fips.so@3.1.2"
+            }
+          ]
+        }
+      ],
+      "status": "not_affected",
+      "justification": "vulnerable_code_not_present",
+      "impact_statement": "OpenSSL's advisory states the 3.1 FIPS provider is not affected (the issue lies outside the FIPS module boundary). This package ships only fips.so."
+    },
+    {
+      "vulnerability": {
+        "name": "CVE-2024-4741"
+      },
+      "products": [
+        {
+          "@id": "pkg:apk/wolfi/openssl-fips-provider@3.1.2-r0",
+          "subcomponents": [
+            {
+              "@id": "pkg:generic/openssl/fips.so@3.1.2"
+            }
+          ]
+        }
+      ],
+      "status": "not_affected",
+      "justification": "vulnerable_code_not_present",
+      "impact_statement": "OpenSSL's advisory states the 3.1 FIPS provider is not affected (the issue lies outside the FIPS module boundary). This package ships only fips.so."
+    },
+    {
+      "vulnerability": {
+        "name": "CVE-2024-2511"
+      },
+      "products": [
+        {
+          "@id": "pkg:apk/wolfi/openssl-fips-provider@3.1.2-r0",
+          "subcomponents": [
+            {
+              "@id": "pkg:generic/openssl/fips.so@3.1.2"
+            }
+          ]
+        }
+      ],
+      "status": "not_affected",
+      "justification": "vulnerable_code_not_present",
+      "impact_statement": "OpenSSL's advisory states the 3.1 FIPS provider is not affected (the issue lies outside the FIPS module boundary). This package ships only fips.so."
+    },
+    {
+      "vulnerability": {
+        "name": "CVE-2024-0727"
+      },
+      "products": [
+        {
+          "@id": "pkg:apk/wolfi/openssl-fips-provider@3.1.2-r0",
+          "subcomponents": [
+            {
+              "@id": "pkg:generic/openssl/fips.so@3.1.2"
+            }
+          ]
+        }
+      ],
+      "status": "not_affected",
+      "justification": "vulnerable_code_not_present",
+      "impact_statement": "OpenSSL's advisory states the 3.1 FIPS provider is not affected (the issue lies outside the FIPS module boundary). This package ships only fips.so."
+    },
+    {
+      "vulnerability": {
+        "name": "CVE-2023-5678"
+      },
+      "products": [
+        {
+          "@id": "pkg:apk/wolfi/openssl-fips-provider@3.1.2-r0",
+          "subcomponents": [
+            {
+              "@id": "pkg:generic/openssl/fips.so@3.1.2"
+            }
+          ]
+        }
+      ],
+      "status": "not_affected",
+      "justification": "vulnerable_code_not_present",
+      "impact_statement": "OpenSSL's advisory states the 3.1 FIPS provider is not affected (the issue lies outside the FIPS module boundary). This package ships only fips.so."
+    },
+    {
+      "vulnerability": {
+        "name": "CVE-2023-5363"
+      },
+      "products": [
+        {
+          "@id": "pkg:apk/wolfi/openssl-fips-provider@3.1.2-r0",
+          "subcomponents": [
+            {
+              "@id": "pkg:generic/openssl/fips.so@3.1.2"
+            }
+          ]
+        }
+      ],
+      "status": "not_affected",
+      "justification": "vulnerable_code_not_present",
+      "impact_statement": "OpenSSL's advisory states the 3.1 FIPS provider is not affected (the issue lies outside the FIPS module boundary). This package ships only fips.so."
+    },
+    {
+      "vulnerability": {
+        "name": "CVE-2023-4807"
+      },
+      "products": [
+        {
+          "@id": "pkg:apk/wolfi/openssl-fips-provider@3.1.2-r0",
+          "subcomponents": [
+            {
+              "@id": "pkg:generic/openssl/fips.so@3.1.2"
+            }
+          ]
+        }
+      ],
+      "status": "not_affected",
+      "justification": "vulnerable_code_not_present",
+      "impact_statement": "OpenSSL's advisory states the 3.1 FIPS provider is not affected (the issue lies outside the FIPS module boundary). This package ships only fips.so."
+    },
+    {
+      "vulnerability": {
+        "name": "CVE-2023-3817"
+      },
+      "products": [
+        {
+          "@id": "pkg:apk/wolfi/openssl-fips-provider@3.1.2-r0",
+          "subcomponents": [
+            {
+              "@id": "pkg:generic/openssl/fips.so@3.1.2"
+            }
+          ]
+        }
+      ],
+      "status": "not_affected",
+      "justification": "vulnerable_code_not_present",
+      "impact_statement": "OpenSSL's advisory states the 3.1 FIPS provider is not affected (the issue lies outside the FIPS module boundary). This package ships only fips.so."
+    },
+    {
+      "vulnerability": {
+        "name": "CVE-2023-3446"
+      },
+      "products": [
+        {
+          "@id": "pkg:apk/wolfi/openssl-fips-provider@3.1.2-r0",
+          "subcomponents": [
+            {
+              "@id": "pkg:generic/openssl/fips.so@3.1.2"
+            }
+          ]
+        }
+      ],
+      "status": "not_affected",
+      "justification": "vulnerable_code_not_present",
+      "impact_statement": "OpenSSL's advisory states the 3.1 FIPS provider is not affected (the issue lies outside the FIPS module boundary). This package ships only fips.so."
+    },
+    {
+      "vulnerability": {
+        "name": "CVE-2023-6129"
+      },
+      "products": [
+        {
+          "@id": "pkg:apk/wolfi/openssl-fips-provider@3.1.2-r0",
+          "subcomponents": [
+            {
+              "@id": "pkg:generic/openssl/fips.so@3.1.2"
+            }
+          ]
+        }
+      ],
+      "status": "not_affected",
+      "justification": "vulnerable_code_not_present",
+      "impact_statement": "PowerPC-only POLY1305 issue; this package is built for x86_64 and aarch64 only, and POLY1305 is not a FIPS-approved algorithm in the module."
+    }
+  ]
+}

@@ -29,9 +29,9 @@ Registry: `public.ecr.aws/e6h0t2z8` (the registry's default alias, until the
 
 | Image | Tags |
 |---|---|
-| `node` | `26`, `26.13`, `26.13.1`, `26-YYYYMMDD`; the same with `-dev` (`26-dev`, `26.13.1-dev`, `26-dev-YYYYMMDD`); likewise for `24`. There is no `latest` tag: name the major. |
+| `node` | `26`, `26.13`, `26.13.1`, `26-YYYYMMDD`; the same with `-dev` (`26-dev`, `26.13.1-dev`, `26-dev-YYYYMMDD`); likewise for `24`. FIPS variants: `26-fips`, `26.13-fips`, `26.13.1-fips`, `26-fips-YYYYMMDD` and `26-fips-dev`, `26.13.1-fips-dev`, `26-fips-dev-YYYYMMDD` (likewise for `24`). There is no `latest` tag: name the major. |
 | `bun` | `latest`, `1`, `1.4`, `1.4.5`, `1-YYYYMMDD`; `dev`, `1-dev`, `1.4-dev`, `1.4.5-dev`, `1-dev-YYYYMMDD` |
-| `rust` | runtime: `latest`, `YYYYMMDD`; toolchain: `dev`, `1.100-dev`, `1.100.0-dev`, `dev-YYYYMMDD` |
+| `rust` | runtime: `latest`, `YYYYMMDD`; toolchain: `dev`, `1.100-dev`, `1.100.0-dev`, `dev-YYYYMMDD`; FIPS toolchain: `fips-dev`, `1.100-fips-dev`, `1.100.0-fips-dev`, `fips-dev-YYYYMMDD` |
 | `platform-toolchain` | `latest`, `YYYYMMDD` |
 
 Version tags move to each night's rebuild. A rebuild can change the image even
@@ -82,6 +82,32 @@ uid/gid 1000, home `/home/bun`; runs as `bun`. Entrypoint `bun`.
 **rust dev**: plus the Rust toolchain (`rust-1.N`, with cargo), pkg-config,
 OpenSSL 3.6 headers, gcc, make, perl, cmake, git. `CARGO_HOME=/usr/local/cargo`. Runs as root.
 
+**node -fips / -fips-dev**: the same as `node` / `node -dev`, plus
+`openssl-fips-provider` (below), with
+`OPENSSL_CONF=/etc/ssl/openssl-fips.cnf`, `OPENSSL_MODULES=/usr/lib/ossl-modules`
+and `NODE_OPTIONS=--force-fips`. That configuration loads only the FIPS provider
+and the base provider (no algorithms of its own), with `default_properties =
+fips=yes`, in both the `openssl_conf` section (system OpenSSL: curl) and the
+`nodejs_conf` section (Node's bundled OpenSSL). Node's `crypto` and TLS then use
+only FIPS-approved algorithms: `crypto.getFips()` is 1, MD5, ChaCha20-Poly1305
+and Ed25519/X25519 are refused (the 3.1.2 module predates EdDSA), and
+`crypto.setFips(false)` throws. An app that sets its own `NODE_OPTIONS` loses
+`--force-fips`. FIPS mode is still on at start (`getFips()` is 1, MD5 and
+ChaCha20 stay unavailable, since the default provider is never loaded), but the
+app can then call `crypto.setFips(false)`, and the 3.1.2 module serves its
+non-approved algorithms (Ed25519 among them) once `fips=yes` is dropped. So
+`--force-fips` must stay in `NODE_OPTIONS`: append it to your own value rather
+than replacing it (ForkLaunch deployments append it for you).
+Applications must sign with ES256/RS256/PS256 rather than EdDSA, and hash
+passwords with PBKDF2 rather than scrypt/bcrypt/argon2 through Node's `crypto`.
+Pure-JavaScript or native-addon crypto (for example `@noble/hashes`, `bcrypt`)
+does not go through OpenSSL and is not covered by the validation.
+
+**rust fips-dev**: `rust dev` plus Go (`go-1.N`), which `aws-lc-fips-sys` needs
+to build the AWS-LC FIPS module. Build with `aws-lc-rs`'s `fips` feature (and
+rustls's `fips`); the module is compiled into the binary, so the runtime image
+is the ordinary `rust:latest`. Call `aws_lc_rs::try_fips_mode()` at start-up.
+
 **platform-toolchain**: Node 26 with npm, headers and pnpm, Bun, Docker CLI
 with buildx and compose, Pulumi with its language hosts, AWS CLI v2,
 git, ripgrep, unzip, xz, iptables, iproute2, libnl3 and protobuf (headers and
@@ -105,6 +131,7 @@ apk repository:
 | `pulumi` (CLI and language hosts) | official release tarball | sha256 from the release checksums file, cross-checked with GitHub's digest |
 | `node-docker-entrypoint` | `docker-entrypoint.sh` from nodejs/docker-node at a fixed commit | sha256 |
 | `bun` (fallback only) | official release zip | sha256 from the release's `SHASUMS256.txt`, cross-checked with GitHub's digest |
+| `openssl-fips-provider` | `fips.so` from the OpenSSL 3.1.2 source release, the version validated under FIPS 140-3 ([CMVP certificate #4985](https://csrc.nist.gov/projects/cryptographic-module-validation-program/certificate/4985)) | pinned sha256, plus the release signature checked against the OpenSSL OMC key ([`keys/openssl-release-keys.kbx`](keys/), from [openssl-library.org/source/pubkeys.asc](https://openssl-library.org/source/pubkeys.asc), fingerprint `EFC0A467D613CB83C7ED6D30D894E2CE8B3D79F5`) by `scripts/verify-openssl-fips.sh` |
 
 Wolfi moved non-latest Node 22 builds to Chainguard's paid repository in
 August 2026. Building Node here means the images do not depend on Wolfi
@@ -112,6 +139,34 @@ keeping Node majors free. Node is built the way nodejs.org builds its release
 binaries (bundled OpenSSL, ICU, libuv and so on). The package keeps upstream's
 name and version (`nodejs-24` `24.22.3`), so scanners compare it with Wolfi's
 advisory data for that exact version. `-rN` is this repository's build number.
+
+`openssl-fips-provider` is built exactly as the module's security policy
+requires (`./Configure enable-fips` and nothing else, no compiler flags from the
+environment, `fips.so` never stripped), and only `fips.so` ships from it.
+`openssl fipsinstall` runs in the same build against that exact `fips.so`
+(running the module's self tests and recording its MAC in
+`/etc/ssl/fipsmodule.cnf`); apko cannot run commands while assembling an image,
+so this is the step closest to "at installation". The version is pinned by hand
+and `refresh-pins.sh` never moves it: any other version is a different
+validation (or none). When a newer OpenSSL FIPS provider is validated, bump
+`OPENSSL_FIPS_*` in `pins/packages.env` deliberately.
+
+**How scanners see the FIPS provider, and the CVEs they miss.** Grype catalogs it as `openssl-fips-provider 3.1.2-r0`: a package
+Wolfi's advisory data does not know and a CPE (`openssl-fips-provider`) that is
+not OpenSSL's, and reports 0 findings for it (checked locally on
+`node:26-fips`). ECR basic scanning matches apk packages by name against the
+distribution's advisory data and is expected to do the same; the first nightly
+run shows it for certain. Either way the gate passes, and that 0 means
+"not matched", not "not vulnerable". OpenSSL's own advisories list four
+Low-severity issues that do affect the 3.1.2 FIPS module (CVE-2026-42770,
+CVE-2024-13176, CVE-2024-4603, CVE-2023-6237) and that can never be fixed
+inside a validated module; every other 3.1.x advisory is outside the module
+boundary or was fixed by 3.1.2.
+[`vex/openssl-fips-provider.openvex.json`](vex/openssl-fips-provider.openvex.json)
+records each one (OpenVEX: `affected` with the mitigation, or `not_affected`
+with OpenSSL's reason) for auditors and for any scanner that is later pointed at
+OpenSSL's CPE. Re-check it when OpenSSL publishes an advisory naming 3.1, and
+move to a newer provider (3.5.x) once one is validated.
 
 Wolfi stopped updating its public `pulumi` package at 3.245.0 (the recipe left
 wolfi-dev/os), and that build has open advisories, so Pulumi is repackaged here

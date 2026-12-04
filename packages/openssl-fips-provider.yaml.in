@@ -1,0 +1,96 @@
+# The OpenSSL FIPS provider (fips.so) from the OpenSSL 3.1.2 source release,
+# the version validated under FIPS 140-3 (CMVP certificate #4985).
+#
+# A validated module is only validated when it is built the way its security
+# policy says: from the unmodified 3.1.2 tarball, configured with
+# `./Configure enable-fips` and nothing else. So this recipe sets no Configure
+# options, clears CFLAGS/CPPFLAGS/LDFLAGS (Configure would pick them up), and
+# never strips fips.so (the module checks its own integrity at load time).
+# Only fips.so ships from this build; applications keep using the libcrypto
+# they were built with (Node's bundled OpenSSL 3.5, Wolfi's system OpenSSL),
+# which load the provider at run time through OPENSSL_CONF/OPENSSL_MODULES.
+#
+# The tarball is pinned by sha256 in pins/packages.env, and
+# scripts/verify-openssl-fips.sh checks its release signature against
+# keys/openssl-release-keys.kbx before melange runs.
+#
+# Ships:
+#   /usr/lib/ossl-modules/fips.so   the module
+#   /etc/ssl/fipsmodule.cnf         written by this build's `openssl fipsinstall`
+#                                   against this exact fips.so (module MAC)
+#   /etc/ssl/openssl-fips.cnf       loads only the fips and base providers, with
+#                                   default_properties fips=yes; read by OpenSSL
+#                                   (openssl_conf) and by Node (nodejs_conf)
+package:
+  name: openssl-fips-provider
+  version: "@@OPENSSL_FIPS_VERSION@@"
+  epoch: @@OPENSSL_FIPS_EPOCH@@
+  description: "OpenSSL @@OPENSSL_FIPS_VERSION@@ FIPS provider (FIPS 140-3 cert #4985), built by ForkLaunch per the security policy"
+  copyright:
+    - license: Apache-2.0
+  options:
+    no-depends: true
+    no-provides: true
+
+environment:
+  contents:
+    packages:
+      - build-base
+      - busybox
+      - linux-headers
+      - perl
+      - wolfi-base
+
+pipeline:
+  - uses: fetch
+    with:
+      uri: https://github.com/openssl/openssl/releases/download/openssl-@@OPENSSL_FIPS_VERSION@@/openssl-@@OPENSSL_FIPS_VERSION@@.tar.gz
+      expected-sha256: @@OPENSSL_FIPS_SHA256@@
+
+  - name: Configure and build per the security policy
+    runs: |
+      unset CFLAGS CPPFLAGS CXXFLAGS LDFLAGS
+      ./Configure enable-fips
+      make -j"$(nproc)"
+
+  - name: Self-test and install-time configuration
+    runs: |
+      # fipsinstall runs the module's self tests and records its MAC.
+      ./util/wrap.pl -fips apps/openssl fipsinstall \
+        -module providers/fips.so -out fipsmodule.cnf
+      # The module must report itself as the validated version.
+      ./util/wrap.pl -fips apps/openssl list -providers -provider fips \
+        -provider-path providers > providers.txt
+      cat providers.txt
+      grep -q "version: @@OPENSSL_FIPS_VERSION@@" providers.txt
+
+  - runs: |
+      install -Dm755 providers/fips.so "${{targets.destdir}}"/usr/lib/ossl-modules/fips.so
+      install -Dm644 fipsmodule.cnf "${{targets.destdir}}"/etc/ssl/fipsmodule.cnf
+      cat > "${{targets.destdir}}"/etc/ssl/openssl-fips.cnf <<'EOF'
+      # FIPS-only OpenSSL configuration (ForkLaunch base-images).
+      # OPENSSL_CONF points here. Only the FIPS provider (approved algorithms)
+      # and the base provider (encoders/decoders, no algorithms) are loaded;
+      # the default provider is not, so a non-approved algorithm is simply
+      # unavailable, whatever the application asks for.
+      config_diagnostics = 1
+      openssl_conf = fips_init
+      nodejs_conf = fips_init
+
+      .include /etc/ssl/fipsmodule.cnf
+
+      [fips_init]
+      providers = provider_sect
+      alg_section = algorithm_sect
+
+      [provider_sect]
+      fips = fips_sect
+      base = base_sect
+
+      [base_sect]
+      activate = 1
+
+      [algorithm_sect]
+      default_properties = fips=yes
+      EOF
+      chmod 644 "${{targets.destdir}}"/etc/ssl/openssl-fips.cnf
