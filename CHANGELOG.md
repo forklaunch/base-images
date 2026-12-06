@@ -1,5 +1,65 @@
 # Changelog
 
+## 2026-12-06
+
+Run: https://github.com/forklaunch/base-images/actions/runs/47698090877
+
+Published:
+
+- `node:24` `public.ecr.aws/e6h0t2z8/node@sha256:00f3abb96b6f1af91f3a5bea0aae03c8768ee353b9ee06c4cb435062d13973a6` (tags: 24 24.23 24.23.0 24-20261206)
+- `node:24-dev` `public.ecr.aws/e6h0t2z8/node@sha256:382de75f380a2758d1c2fc014620eba5f2b549759f98534dc2991bf136fcfc45` (tags: 24-dev 24.23-dev 24.23.0-dev 24-dev-20261206)
+- `node:24-fips` `public.ecr.aws/e6h0t2z8/node@sha256:29f899ef5b0355b2b6dc2a56e176c93624cd407d70a164070081a0e08ee827ef` (tags: 24-fips 24.23-fips 24.23.0-fips 24-fips-20261206)
+- `node:24-fips-dev` `public.ecr.aws/e6h0t2z8/node@sha256:2476bf77981dbd5df29c2e001d0e064a5badd66d92c98b3b567bf53a377ec782` (tags: 24-fips-dev 24.23-fips-dev 24.23.0-fips-dev 24-fips-dev-20261206)
+- `node:26` `public.ecr.aws/e6h0t2z8/node@sha256:526a45138040fc628b4ae282769128464b57180b34daac96788ab93f2c88f3f2` (tags: 26 26.14 26.14.0 26-20261206)
+- `node:26-dev` `public.ecr.aws/e6h0t2z8/node@sha256:c9b56218d42cc47ac570d1d362dc748637a07824b5413a5ea67f82fdb73241c8` (tags: 26-dev 26.14-dev 26.14.0-dev 26-dev-20261206)
+- `node:26-fips` `public.ecr.aws/e6h0t2z8/node@sha256:c48513c421cfb1db95fae09f3c54578d48dc1b85aa3c8cde479e665fb30daa35` (tags: 26-fips 26.14-fips 26.14.0-fips 26-fips-20261206)
+- `node:26-fips-dev` `public.ecr.aws/e6h0t2z8/node@sha256:7072974ec69c8d6fc322a419bd7524615cec4037c87840733dbab65408e0cb93` (tags: 26-fips-dev 26.14-fips-dev 26.14.0-fips-dev 26-fips-dev-20261206)
+- `bun:runtime` `public.ecr.aws/e6h0t2z8/bun@sha256:cd156df553c62df806fa290316b0c4267a8db60aee4708f062844bc796e89b69` (tags: latest 1 1.4 1.4.5 1-20261206)
+- `bun:dev` `public.ecr.aws/e6h0t2z8/bun@sha256:bfdc8106bf221077e3d8ab4edc5198e3d7314a17b044cae0e50d4f02b95b9936` (tags: dev 1-dev 1.4-dev 1.4.5-dev 1-dev-20261206)
+- `rust:runtime` `public.ecr.aws/e6h0t2z8/rust@sha256:26ce9056522d08164ce8065a7fc1a401b02bca3554279e3a562616253ffe5d2d` (tags: latest 20261206)
+- `rust:dev` `public.ecr.aws/e6h0t2z8/rust@sha256:c29273e30cf713ab66820cb780e1df60e04ba67fb03a5641ce36ba4c35acd791` (tags: dev 1.100-dev 1.100.1-dev dev-20261206)
+- `rust:fips-dev` `public.ecr.aws/e6h0t2z8/rust@sha256:e6ad0dffc3870e4b8fbfd43231d2eaf1fba5141883e2a65ac5e215ffd353b3fd` (tags: fips-dev 1.100-fips-dev 1.100.1-fips-dev fips-dev-20261206)
+- `platform-toolchain:latest` `public.ecr.aws/e6h0t2z8/platform-toolchain@sha256:e09eddebf62f0077ee8dedc277c9e201d30b277340c9c1613f8588cb52834924` (tags: latest 20261206)
+
+Pin changes:
+
+- nodejs-24: 24.22.3 -> 24.23.0
+- nodejs-26: 26.13.1 -> 26.14.0
+- bun: ca-certificates-bundle 20261020-r1 -> ca-certificates-bundle 20261118-r0
+- bun: curl 8.23.0-r4 -> curl 8.23.0-r5
+- bun: git 2.56.1-r3 -> git 2.56.1-r4
+- bun: python-3.13 3.13.18_git20261122-r0 -> python-3.13 3.13.18_git20261130-r0
+- node: ca-certificates-bundle 20261020-r1 -> ca-certificates-bundle 20261118-r0
+- node: curl 8.23.0-r4 -> curl 8.23.0-r5
+- node: python-3.13 3.13.18_git20261122-r0 -> python-3.13 3.13.18_git20261130-r0
+- node: git 2.56.1-r3 -> git 2.56.1-r4
+- platform-toolchain: ca-certificates-bundle 20261020-r1 -> ca-certificates-bundle 20261118-r0
+- platform-toolchain: curl 8.23.0-r4 -> curl 8.23.0-r5
+- platform-toolchain: git 2.56.1-r3 -> git 2.56.1-r4
+- platform-toolchain: xz 5.8.4-r2 -> xz 5.8.5-r0
+- platform-toolchain: aws-cli-2 2.42.5-r0 -> aws-cli-2 2.43.3-r0
+- platform-toolchain: rust-analyzer 20261123-r1 -> rust-analyzer 20261130-r1
+- platform-toolchain: openssl-4.0-dev 4.0.3-r8 -> openssl-4.0-dev 4.0.4-r0
+- platform-toolchain: curl-dev 8.23.0-r4 -> curl-dev 8.23.0-r5
+- platform-toolchain: ttf-dejavu 2.37-r10 -> ttf-dejavu 2.37-r11
+- platform-toolchain: dbus-libs 1.16.4-r0 -> dbus-libs 1.16.4-r2
+- platform-toolchain: mesa-gbm 26.3.1-r0 -> mesa-gbm 26.3.1-r1
+- platform-toolchain: libudev 262.2-r2 -> libudev 262.2-r3
+- platform-toolchain: rust-1.100 1.100.1-r0 -> rust-1.100 1.100.1-r1
+- platform-toolchain: libnss 3.134-r0 -> libnss 3.135-r0
+- platform-toolchain: codex 0.172.0-r0 -> codex 0.174.0-r0
+- platform-toolchain: pango 1.58.2-r2 -> pango 1.58.3-r0
+- platform-toolchain: cups-libs 2.4.20-r1 -> cups-libs 2.4.20-r2
+- rust: ca-certificates-bundle 20261020-r1 -> ca-certificates-bundle 20261118-r0
+- rust: curl 8.23.0-r4 -> curl 8.23.0-r5
+- rust: rust-1.100 1.100.1-r0 -> rust-1.100 1.100.1-r1
+- rust: git 2.56.1-r3 -> git 2.56.1-r4
+- pulumi: 3.278.0 -> 3.279.0
+- pnpm: 12.23.0 -> 12.26.0
+- tools: melange sha256:6400f2352d52a283193783dbbceef1a7287bc11d2eba80423026e0bec64c2005 -> sha256:02cad173b016a07a6575d466a4f4be3bc1037fb8f3426e7eaa8de3765f7213c4
+- tools: apko sha256:627d5cb31ef831748e2ae3528a0d7760276f823a6efc4f31b3a4cb87223fee73 -> sha256:276bb39f4ffc56873b2deb91a446f2ad76d5675311a342546004959f394a81fd
+- tools: grype sha256:0fec6cec3e6cb8181db002d91394325f83d8872da8a27889a62e8e8b6b17f70f -> sha256:e556ac5483b743fe929906bb2825708ea4fcb5d4e7a26cf9f3963474fb67f3f6
+
 ## FIPS images (added, not yet published)
 
 - New package `openssl-fips-provider` 3.1.2: the OpenSSL FIPS provider from the
