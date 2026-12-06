@@ -40,11 +40,21 @@ while IFS=$'\t' read -r image variant ref; do
     r=
   done
   # Check against the registry API, not public.ecr.aws, whose tag reads can be
-  # served from a cache for a while after a tag moves.
-  have="$(aws ecr-public describe-images --region us-east-1 --repository-name "$image" \
-      --image-ids imageDigest="$digest" --query 'imageDetails[0].imageTags' --output text)"
-  for t in $tags; do
-    grep -qxF -- "$t" <<<"$(tr '\t' '\n' <<<"$have")" || die "$image:$variant: tag $t is not on $digest in ECR Public (tags there: $have)"
+  # served from a cache for a while after a tag moves. The API is eventually
+  # consistent too: right after the copy it can list only some of the tags
+  # (2026-12-06: "tags there: latest" seconds after the dated tag was copied),
+  # so poll for a few minutes before calling it a failure.
+  n=0
+  while :; do
+    have="$(aws ecr-public describe-images --region us-east-1 --repository-name "$image" \
+        --image-ids imageDigest="$digest" --query 'imageDetails[0].imageTags' --output text)"
+    missing=
+    for t in $tags; do
+      grep -qxF -- "$t" <<<"$(tr '\t' '\n' <<<"$have")" || missing="$missing $t"
+    done
+    [ -z "$missing" ] && break
+    n=$((n+1)); [ "$n" -lt 10 ] || die "$image:$variant: tag(s)$missing not on $digest in ECR Public after $n checks (tags there: $have)"
+    log "$image:$variant: tag(s)$missing not visible on $digest yet (tags there: $have), check $n in 20s"; sleep 20
   done
   printf '%s\t%s\t%s\t%s\n' "$image" "$variant" "$dst@$digest" "$tags" >> "$published"
 done < "$list"
