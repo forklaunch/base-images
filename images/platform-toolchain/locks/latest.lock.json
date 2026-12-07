@@ -1,6 +1,6 @@
 {
   "config": {
-    "checksum": "sha256-//Hlyn+9mZBeLdxsPPd0uF1McP34TF8kkiX8yO46bt4=",
+    "checksum": "sha256-CekypyWIgwzRLrjRHowY2QJLZMkWjMfgAdZG+8NCfZg=",
     "name": "/home/runner/work/_temp/work/apko/platform-toolchain/latest.yaml"
   },
   "contents": {
@@ -951,25 +951,6 @@
       },
       {
         "architecture": "x86_64",
-        "checksum": "Q1MlrYLqWvDyjbCE0gCEwq8tjy7eM=",
-        "control": {
-          "checksum": "sha1-MlrYLqWvDyjbCE0gCEwq8tjy7eM=",
-          "range": "bytes=0-19182"
-        },
-        "data": {
-          "checksum": "sha256-o7rNUM7H3kc6/u/R7AIBChIiMZDm2/shWrfp9Fsi0C0=",
-          "range": "bytes=19183-1200232"
-        },
-        "name": "groff-base",
-        "signature": {
-          "checksum": "",
-          "range": ""
-        },
-        "url": "https://packages.wolfi.dev/os/x86_64/groff-base-1.25.0-r1.apk",
-        "version": "1.25.0-r1"
-      },
-      {
-        "architecture": "x86_64",
         "checksum": "Q1fWUIamGHVFRr9donQmstjBisJOQ=",
         "control": {
           "checksum": "sha1-fWUIamGHVFRr9donQmstjBisJOQ=",
@@ -1008,22 +989,60 @@
       },
       {
         "architecture": "x86_64",
-        "checksum": "Q1xt7WSKvdYDIvmU0VBR6rjoq8kWc=",
+        "checksum": "Q1FqgLFakKkuwgNeU+Y0mHz0Rwttg=",
         "control": {
-          "checksum": "sha1-xt7WSKvdYDIvmU0VBR6rjoq8kWc=",
-          "range": "bytes=0-16571"
+          "checksum": "sha1-FqgLFakKkuwgNeU+Y0mHz0Rwttg=",
+          "range": "bytes=0-21513"
         },
         "data": {
-          "checksum": "sha256-HwigSMthypjYTGxN8gyeejLBkSYeGYZXYSmdSPXZPQc=",
-          "range": "bytes=16572-30274619"
+          "checksum": "sha256-eSVHPmFdJ5hZd171yM/1SERqaY3t12fx90cL2GDPaK0=",
+          "range": "bytes=21514-1767618"
+        },
+        "name": "py3.14-awscrt",
+        "signature": {
+          "checksum": "",
+          "range": ""
+        },
+        "url": "https://packages.wolfi.dev/os/x86_64/py3.14-awscrt-0.38.3-r0.apk",
+        "version": "0.38.3-r0"
+      },
+      {
+        "architecture": "x86_64",
+        "checksum": "Q1MlrYLqWvDyjbCE0gCEwq8tjy7eM=",
+        "control": {
+          "checksum": "sha1-MlrYLqWvDyjbCE0gCEwq8tjy7eM=",
+          "range": "bytes=0-19182"
+        },
+        "data": {
+          "checksum": "sha256-o7rNUM7H3kc6/u/R7AIBChIiMZDm2/shWrfp9Fsi0C0=",
+          "range": "bytes=19183-1200232"
+        },
+        "name": "groff-base",
+        "signature": {
+          "checksum": "",
+          "range": ""
+        },
+        "url": "https://packages.wolfi.dev/os/x86_64/groff-base-1.25.0-r1.apk",
+        "version": "1.25.0-r1"
+      },
+      {
+        "architecture": "x86_64",
+        "checksum": "Q1qFtesCRLWvS+KjSOGIlKpZGYt0w=",
+        "control": {
+          "checksum": "sha1-qFtesCRLWvS+KjSOGIlKpZGYt0w=",
+          "range": "bytes=0-20480"
+        },
+        "data": {
+          "checksum": "sha256-SX6COQqDWQwnf7aq4pM3QxLeukbHQd9pyioBMrUO/6k=",
+          "range": "bytes=20481-27539813"
         },
         "name": "aws-cli-2",
         "signature": {
           "checksum": "",
           "range": ""
         },
-        "url": "https://packages.wolfi.dev/os/x86_64/aws-cli-2-2.43.3-r0.apk",
-        "version": "2.43.3-r0"
+        "url": "https://packages.wolfi.dev/os/x86_64/aws-cli-2-2.43.4-r0.apk",
+        "version": "2.43.4-r0"
       },
       {
         "architecture": "x86_64",
@@ -3668,22 +3687,22 @@
       },
       {
         "architecture": "x86_64",
-        "checksum": "Q1wMNxbm4M3l+Hez81NG3OqPkiBrQ=",
+        "checksum": "Q1KthmlEzJ9Ump/0K68Rxtv6Pb6TM=",
         "control": {
-          "checksum": "sha1-wMNxbm4M3l+Hez81NG3OqPkiBrQ=",
-          "range": "bytes=0-15113"
+          "checksum": "sha1-KthmlEzJ9Ump/0K68Rxtv6Pb6TM=",
+          "range": "bytes=0-18121"
         },
         "data": {
-          "checksum": "sha256-ICKrz8TBeNMPIoILlg23D0rKm2JHH4dsLDYTSxNoCxY=",
-          "range": "bytes=15114-454387"
+          "checksum": "sha256-2A2sb4OVPkSZf6ixSC174SfX1+FgYNBaoc191RvarqY=",
+          "range": "bytes=18122-460439"
         },
         "name": "libxkbcommon",
         "signature": {
           "checksum": "",
           "range": ""
         },
-        "url": "https://packages.wolfi.dev/os/x86_64/libxkbcommon-1.13.2-r5.apk",
-        "version": "1.13.2-r5"
+        "url": "https://packages.wolfi.dev/os/x86_64/libxkbcommon-1.13.3-r0.apk",
+        "version": "1.13.3-r0"
       },
       {
         "architecture": "x86_64",
@@ -4257,22 +4276,22 @@
       },
       {
         "architecture": "x86_64",
-        "checksum": "Q1Uq6AolYJkRKnyPrv9hOvin0JKjc=",
+        "checksum": "Q153Bnh6tjy0huUgtjtBycO2V3nlw=",
         "control": {
-          "checksum": "sha1-Uq6AolYJkRKnyPrv9hOvin0JKjc=",
-          "range": "bytes=0-15696"
+          "checksum": "sha1-53Bnh6tjy0huUgtjtBycO2V3nlw=",
+          "range": "bytes=0-15685"
         },
         "data": {
-          "checksum": "sha256-UyIXl71C5UhVfEJvP8o3FeNl9XYsDc4I4T2wHYXpvqA=",
-          "range": "bytes=15697-19144505"
+          "checksum": "sha256-Iro0HpxDI1mUOkRtcB84UkWyLmQSg3j+eETPoVo+Oqo=",
+          "range": "bytes=15686-19121512"
         },
         "name": "rust-analyzer",
         "signature": {
           "checksum": "",
           "range": ""
         },
-        "url": "https://packages.wolfi.dev/os/x86_64/rust-analyzer-20261130-r1.apk",
-        "version": "20261130-r1"
+        "url": "https://packages.wolfi.dev/os/x86_64/rust-analyzer-20261207-r0.apk",
+        "version": "20261207-r0"
       },
       {
         "architecture": "x86_64",
@@ -5321,25 +5340,6 @@
       },
       {
         "architecture": "aarch64",
-        "checksum": "Q1PuIT5hI4/rFvzpZSGDEOcA23q1o=",
-        "control": {
-          "checksum": "sha1-PuIT5hI4/rFvzpZSGDEOcA23q1o=",
-          "range": "bytes=0-19212"
-        },
-        "data": {
-          "checksum": "sha256-AdbHnPhy3UszUgETjuIJRj/2u4/j7yFqqXmNkwoRU7Y=",
-          "range": "bytes=19213-1140933"
-        },
-        "name": "groff-base",
-        "signature": {
-          "checksum": "",
-          "range": ""
-        },
-        "url": "https://packages.wolfi.dev/os/aarch64/groff-base-1.25.0-r1.apk",
-        "version": "1.25.0-r1"
-      },
-      {
-        "architecture": "aarch64",
         "checksum": "Q1SibCJQOumAlCtA+JT8IQj9othhs=",
         "control": {
           "checksum": "sha1-SibCJQOumAlCtA+JT8IQj9othhs=",
@@ -5378,22 +5378,60 @@
       },
       {
         "architecture": "aarch64",
-        "checksum": "Q10SNBkj8Kc2mosW8kV62g7ExqyVI=",
+        "checksum": "Q1yOyyfFYTh3didwcpgSfvSx6bJME=",
         "control": {
-          "checksum": "sha1-0SNBkj8Kc2mosW8kV62g7ExqyVI=",
-          "range": "bytes=0-16595"
+          "checksum": "sha1-yOyyfFYTh3didwcpgSfvSx6bJME=",
+          "range": "bytes=0-21538"
         },
         "data": {
-          "checksum": "sha256-dXiG1M2gu+ZRI5rUp7plqtVy1keQCzTH9+BMm0hpmQQ=",
-          "range": "bytes=16596-30119938"
+          "checksum": "sha256-molvW7WH95ul2HEmuTvIaQyRhwMaPCDTSYMhtyqHpBE=",
+          "range": "bytes=21539-1642881"
+        },
+        "name": "py3.14-awscrt",
+        "signature": {
+          "checksum": "",
+          "range": ""
+        },
+        "url": "https://packages.wolfi.dev/os/aarch64/py3.14-awscrt-0.38.3-r0.apk",
+        "version": "0.38.3-r0"
+      },
+      {
+        "architecture": "aarch64",
+        "checksum": "Q1PuIT5hI4/rFvzpZSGDEOcA23q1o=",
+        "control": {
+          "checksum": "sha1-PuIT5hI4/rFvzpZSGDEOcA23q1o=",
+          "range": "bytes=0-19212"
+        },
+        "data": {
+          "checksum": "sha256-AdbHnPhy3UszUgETjuIJRj/2u4/j7yFqqXmNkwoRU7Y=",
+          "range": "bytes=19213-1140933"
+        },
+        "name": "groff-base",
+        "signature": {
+          "checksum": "",
+          "range": ""
+        },
+        "url": "https://packages.wolfi.dev/os/aarch64/groff-base-1.25.0-r1.apk",
+        "version": "1.25.0-r1"
+      },
+      {
+        "architecture": "aarch64",
+        "checksum": "Q1Wa8rh3kl0a3sTrN4nnHwZrZkil0=",
+        "control": {
+          "checksum": "sha1-Wa8rh3kl0a3sTrN4nnHwZrZkil0=",
+          "range": "bytes=0-20512"
+        },
+        "data": {
+          "checksum": "sha256-aoTK4Vad2rnHws93ix6uJI4kK53HlbocXMFQwjDPqTc=",
+          "range": "bytes=20513-27526644"
         },
         "name": "aws-cli-2",
         "signature": {
           "checksum": "",
           "range": ""
         },
-        "url": "https://packages.wolfi.dev/os/aarch64/aws-cli-2-2.43.3-r0.apk",
-        "version": "2.43.3-r0"
+        "url": "https://packages.wolfi.dev/os/aarch64/aws-cli-2-2.43.4-r0.apk",
+        "version": "2.43.4-r0"
       },
       {
         "architecture": "aarch64",
@@ -8019,22 +8057,22 @@
       },
       {
         "architecture": "aarch64",
-        "checksum": "Q1eqqDcvUrYBVGryaJLk5IWP+esdI=",
+        "checksum": "Q16YBxTZvvNDcEKjshcM7kZ4Dakg8=",
         "control": {
-          "checksum": "sha1-eqqDcvUrYBVGryaJLk5IWP+esdI=",
-          "range": "bytes=0-15139"
+          "checksum": "sha1-6YBxTZvvNDcEKjshcM7kZ4Dakg8=",
+          "range": "bytes=0-18146"
         },
         "data": {
-          "checksum": "sha256-RN3PxxtfVKqi0OSMrldSnMPo1aavzO6OvKjde7ml8eU=",
-          "range": "bytes=15140-454411"
+          "checksum": "sha256-ioI5sg3/oxxt5rEUuqYwcbOY5NBGG+EmVZwlHkM1aOA=",
+          "range": "bytes=18147-459786"
         },
         "name": "libxkbcommon",
         "signature": {
           "checksum": "",
           "range": ""
         },
-        "url": "https://packages.wolfi.dev/os/aarch64/libxkbcommon-1.13.2-r5.apk",
-        "version": "1.13.2-r5"
+        "url": "https://packages.wolfi.dev/os/aarch64/libxkbcommon-1.13.3-r0.apk",
+        "version": "1.13.3-r0"
       },
       {
         "architecture": "aarch64",
@@ -8608,22 +8646,22 @@
       },
       {
         "architecture": "aarch64",
-        "checksum": "Q1nkrttb0L4nrJ55zOCbdAJioY2ww=",
+        "checksum": "Q1yKGfxnt4EG8X/ph/nXI2Boj0qpo=",
         "control": {
-          "checksum": "sha1-nkrttb0L4nrJ55zOCbdAJioY2ww=",
-          "range": "bytes=0-15727"
+          "checksum": "sha1-yKGfxnt4EG8X/ph/nXI2Boj0qpo=",
+          "range": "bytes=0-15714"
         },
         "data": {
-          "checksum": "sha256-VQZjMIUkBnPwrNNPCfFnV78v4T6KhSLToVrHKErOs50=",
-          "range": "bytes=15728-18721455"
+          "checksum": "sha256-X6ucR1RHZSq81kK0tJ4jA4YFry5pssCtEolQV2u7wRc=",
+          "range": "bytes=15715-18743795"
         },
         "name": "rust-analyzer",
         "signature": {
           "checksum": "",
           "range": ""
         },
-        "url": "https://packages.wolfi.dev/os/aarch64/rust-analyzer-20261130-r1.apk",
-        "version": "20261130-r1"
+        "url": "https://packages.wolfi.dev/os/aarch64/rust-analyzer-20261207-r0.apk",
+        "version": "20261207-r0"
       },
       {
         "architecture": "aarch64",
