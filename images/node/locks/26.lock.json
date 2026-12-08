@@ -1,6 +1,6 @@
 {
   "config": {
-    "checksum": "sha256-EwMB1yg2/YxRTbzVXdZz2Wl13C/040q5udd1N7ueYHI=",
+    "checksum": "sha256-AIKU0gqjd5xHLzehCAmUL0BKca/BRVQUecTckLUYtjM=",
     "name": "/home/runner/work/_temp/work/apko/node/26.yaml"
   },
   "contents": {
@@ -495,22 +495,22 @@
       },
       {
         "architecture": "x86_64",
-        "checksum": "Q1ZXhs/q6hCO4kvF/4EYuXG7sF/1k=",
+        "checksum": "Q1+6G6OV3yVffVgMzfnQzNXGZcpKU=",
         "control": {
-          "checksum": "sha1-ZXhs/q6hCO4kvF/4EYuXG7sF/1k=",
-          "range": "bytes=0-7097"
+          "checksum": "sha1-+6G6OV3yVffVgMzfnQzNXGZcpKU=",
+          "range": "bytes=0-8202"
         },
         "data": {
-          "checksum": "sha256-QuoXaxRuwjQ6QTnZDhneItAxU2+cFwpDS6jZQt9A1Fs=",
-          "range": "bytes=7098-990554"
+          "checksum": "sha256-s92lka1kJ3CY0sW/GbxaRKcyBhHNm+wYqsCH2aAGetU=",
+          "range": "bytes=8203-1012994"
         },
         "name": "sqlite-libs",
         "signature": {
           "checksum": "",
           "range": ""
         },
-        "url": "https://packages.wolfi.dev/os/x86_64/sqlite-libs-3.54.1-r1.apk",
-        "version": "3.54.1-r1"
+        "url": "https://packages.wolfi.dev/os/x86_64/sqlite-libs-3.55.0-r0.apk",
+        "version": "3.55.0-r0"
       },
       {
         "architecture": "x86_64",
@@ -1331,22 +1331,22 @@
       },
       {
         "architecture": "aarch64",
-        "checksum": "Q1m7HknZXDi6f4Py9vcKMUcddElB4=",
+        "checksum": "Q1VFBGO2sRpPE20nUw0x1agBW2l7I=",
         "control": {
-          "checksum": "sha1-m7HknZXDi6f4Py9vcKMUcddElB4=",
-          "range": "bytes=0-7143"
+          "checksum": "sha1-VFBGO2sRpPE20nUw0x1agBW2l7I=",
+          "range": "bytes=0-8243"
         },
         "data": {
-          "checksum": "sha256-dVMrrgQ1MXQzKTqx/IJpGiOYpvUwPvod3w0UrMYDNhs=",
-          "range": "bytes=7144-945668"
+          "checksum": "sha256-IkZOXZdbYYZdrVjXxZcK222hY4XPzI7yqKRHy0G2Qzs=",
+          "range": "bytes=8244-969311"
         },
         "name": "sqlite-libs",
         "signature": {
           "checksum": "",
           "range": ""
         },
-        "url": "https://packages.wolfi.dev/os/aarch64/sqlite-libs-3.54.1-r1.apk",
-        "version": "3.54.1-r1"
+        "url": "https://packages.wolfi.dev/os/aarch64/sqlite-libs-3.55.0-r0.apk",
+        "version": "3.55.0-r0"
       },
       {
         "architecture": "aarch64",
