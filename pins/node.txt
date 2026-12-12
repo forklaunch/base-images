@@ -3,7 +3,7 @@
 # Packages built here (@forklaunch) are pinned in pins/packages.env instead.
 wolfi-base=1-r8
 ca-certificates-bundle=20261118-r0
-curl=8.23.0-r5
-python-3.13=3.13.18_git20261130-r0
+curl=8.24.0-r0
+python-3.13=3.13.18_git20261208-r0
 build-base=1-r11
 git=2.56.1-r4

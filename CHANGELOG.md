@@ -1,5 +1,60 @@
 # Changelog
 
+## 2026-12-12
+
+Run: https://github.com/forklaunch/base-images/actions/runs/48914502676
+
+Published:
+
+- `node:24` `public.ecr.aws/e6h0t2z8/node@sha256:88500b55b7b6b4607e25e002e76961038a1571a4fdbe1962c8d0ffcf06f742b4` (tags: 24 24.24 24.24.0 24-20261212)
+- `node:24-dev` `public.ecr.aws/e6h0t2z8/node@sha256:0625cc8cdffca2a769ccb04890da85cbaf885dc6bd6742ca18754b34274e7a61` (tags: 24-dev 24.24-dev 24.24.0-dev 24-dev-20261212)
+- `node:24-fips` `public.ecr.aws/e6h0t2z8/node@sha256:b5ebd85b7278778915be84507cd25520707626008e0b9fd1092697cd0ebc0d61` (tags: 24-fips 24.24-fips 24.24.0-fips 24-fips-20261212)
+- `node:24-fips-dev` `public.ecr.aws/e6h0t2z8/node@sha256:73d0a1aee4e1221a2852767f671e3d089c2992b7bfc51ad688ac0fce65fb0c48` (tags: 24-fips-dev 24.24-fips-dev 24.24.0-fips-dev 24-fips-dev-20261212)
+- `node:26` `public.ecr.aws/e6h0t2z8/node@sha256:a8c5586f3dfe2e5b08b775d98f901eafa7fe6b67f08a4b5e4dbcbdb471c0921a` (tags: 26 26.15 26.15.0 26-20261212)
+- `node:26-dev` `public.ecr.aws/e6h0t2z8/node@sha256:fab56309066f8595e83acb535f50d86e21f94815a8c2caf6929b11fd3987ff36` (tags: 26-dev 26.15-dev 26.15.0-dev 26-dev-20261212)
+- `node:26-fips` `public.ecr.aws/e6h0t2z8/node@sha256:e9c01568c80ecafdfe9bf37c82a00be16fc20c822f387ea5ddf3715acb0e6ae2` (tags: 26-fips 26.15-fips 26.15.0-fips 26-fips-20261212)
+- `node:26-fips-dev` `public.ecr.aws/e6h0t2z8/node@sha256:48e9ab6e858cd196189ed06b0203179c09978f7b2993b89a211edb34092a234a` (tags: 26-fips-dev 26.15-fips-dev 26.15.0-fips-dev 26-fips-dev-20261212)
+- `bun:runtime` `public.ecr.aws/e6h0t2z8/bun@sha256:295e73d102a23c94e130727a3be0e7cb42a3319a0b2730998f915235f1b038bb` (tags: latest 1 1.4 1.4.5 1-20261212)
+- `bun:dev` `public.ecr.aws/e6h0t2z8/bun@sha256:23fc39909844489ded85dc40fd0f004167f6a8c8456b1d3dc37e62a50bd22dc2` (tags: dev 1-dev 1.4-dev 1.4.5-dev 1-dev-20261212)
+- `rust:runtime` `public.ecr.aws/e6h0t2z8/rust@sha256:230f64acc48a1a8e1d14f1ea7ea28060cf84a5ac455e685d4d75024e59f14784` (tags: latest 20261212)
+- `rust:dev` `public.ecr.aws/e6h0t2z8/rust@sha256:9daad52b7bf28fe0875a980e0baa90b9e769a900164910b5c10f95bc4d5e7f2b` (tags: dev 1.100-dev 1.100.1-dev dev-20261212)
+- `rust:fips-dev` `public.ecr.aws/e6h0t2z8/rust@sha256:4904e856fa2aca977944a945160ab191470e7368acb1039fd896bfffe2738197` (tags: fips-dev 1.100-fips-dev 1.100.1-fips-dev fips-dev-20261212)
+
+Held back (pins not committed): platform-toolchain (0 of 1 variants published)
+
+Pin changes:
+
+- nodejs-24: 24.23.0 -> 24.24.0
+- nodejs-26: 26.14.0 -> 26.15.0
+- bun: curl 8.23.0-r5 -> curl 8.24.0-r0
+- bun: python-3.13 3.13.18_git20261130-r0 -> python-3.13 3.13.18_git20261208-r0
+- node: curl 8.23.0-r5 -> curl 8.24.0-r0
+- node: python-3.13 3.13.18_git20261130-r0 -> python-3.13 3.13.18_git20261208-r0
+- platform-toolchain: curl 8.23.0-r5 -> curl 8.24.0-r0
+- platform-toolchain: docker-cli 29.10.1-r0 -> docker-cli 29.10.2-r0
+- platform-toolchain: docker-cli-buildx 0.39.1-r0 -> docker-cli-buildx 0.39.1-r2
+- platform-toolchain: docker-compose 5.8.1-r0 -> docker-compose 5.8.1-r1
+- platform-toolchain: aws-cli-2 2.43.3-r0 -> aws-cli-2 2.43.7-r0
+- platform-toolchain: protobuf 36.2-r2 -> protobuf 37.0-r0
+- platform-toolchain: protobuf-dev 36.2-r2 -> protobuf-dev 37.0-r0
+- platform-toolchain: rust-analyzer 20261130-r1 -> rust-analyzer 20261207-r0
+- platform-toolchain: openssl-4.0-dev 4.0.4-r0 -> openssl-4.0-dev 4.0.4-r4
+- platform-toolchain: curl-dev 8.23.0-r5 -> curl-dev 8.24.0-r0
+- platform-toolchain: dbus-libs 1.16.4-r2 -> dbus-libs 1.16.6-r0
+- platform-toolchain: mesa-gbm 26.3.1-r1 -> mesa-gbm 26.3.2-r0
+- platform-toolchain: libxkbcommon 1.13.2-r5 -> libxkbcommon 1.13.3-r0
+- platform-toolchain: codex 0.174.0-r0 -> codex 0.177.3-r0
+- platform-toolchain: cups-libs 2.4.20-r2 -> cups-libs 2.4.21-r0
+- rust: curl 8.23.0-r5 -> curl 8.24.0-r0
+- rust: openssl-3.6-libssl 3.6.5-r7 -> openssl-3.6-libssl 3.6.5-r8
+- rust: openssl-3.6-libcrypto 3.6.5-r7 -> openssl-3.6-libcrypto 3.6.5-r8
+- rust: go-1.27 1.27.4-r0 -> go-1.27 1.27.5-r0
+- pulumi: 3.279.0 -> 3.280.0
+- pnpm: 12.26.0 -> 12.29.0
+- tools: melange sha256:02cad173b016a07a6575d466a4f4be3bc1037fb8f3426e7eaa8de3765f7213c4 -> sha256:7e5707f6cb09b240d6956cc2e579944ea066a437dc48bec9e1ea645f01086988
+- tools: apko sha256:276bb39f4ffc56873b2deb91a446f2ad76d5675311a342546004959f394a81fd -> sha256:3f26b3ccd2a12f11ed3d33254b2a25cf473c64b948108c8aa66713d0cb041e2c
+- tools: grype sha256:e556ac5483b743fe929906bb2825708ea4fcb5d4e7a26cf9f3963474fb67f3f6 -> sha256:e2454440e46cd55de374b553ad67ad87f987a42c5aedd12b007197e76ecc0417
+
 ## 2026-12-06
 
 Run: https://github.com/forklaunch/base-images/actions/runs/47698090877
